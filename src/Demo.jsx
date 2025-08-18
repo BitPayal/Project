@@ -4,6 +4,7 @@ import {
 
   // Importing all components
 import ButtonsDemo from "./components/ui/ButtonsDemo";
+import AvatarDemo from "./components/ui/AvatarDemo";
 
 // import ActionSheet from "./Component/ActionSheet";
 
@@ -34,6 +35,7 @@ export default function Demo() {
   return (
     <div className="p-8 space-y-12">
       <ButtonsDemo/>
+      <AvatarDemo/>
      {/* Color Section */}
 {/* <section className="p-6 bg-white shadow-md rounded-2xl border border-gray-200 mb-6">
  <h2 className="text-[40px] leading-[48px] font-semibold mb-4 text-gray-800">Colors</h2>
