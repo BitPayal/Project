@@ -130,6 +130,13 @@ export default function Demo() {
     <Action/>
   </div>
 </section> 
+<section className="p-6 bg-white shadow-md rounded-2xl border border-gray-200 mb-6">
+<h2 className="text-[40px] leading-[48px] font-semibold mb-4 text-gray-800">DropDown</h2>
+
+  <div className="flex flex-col gap-4">
+    <Dropdown/>
+  </div>
+</section> 
       {/* Card Section */}
       {/* <section>
         <h2 className="text-2xl font-bold mb-4">Card</h2>
