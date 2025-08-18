@@ -25,6 +25,7 @@ import Loader from "./Component/Loader";
 import Progress from "./Component/Progress";
 import Tooltip from "./Component/Tooltip";
 import Alert from "./Component/Alert";
+import Icon from "./Component/Icon";
 
 export default function Demo() {
   
@@ -104,10 +105,23 @@ export default function Demo() {
 <h2 className="text-[40px] leading-[48px] font-semibold mb-4 text-gray-800">Alert</h2>
 
   <div className="flex flex-col gap-4">
-    <Alert/>
+    <div className="space-y-4 p-6">
+      <Alert type="success" message="This is a filled success Alert." />
+      <Alert type="info" message="This is a filled info Alert." />
+      <Alert type="warning" message="This is a filled warning Alert." />
+      <Alert type="error" message="This is a filled error Alert." />
+      <Alert type="default" message="This is a default Alert." />
+    </div>
   </div>
 </section> 
- 
+
+ <section className="p-6 bg-white shadow-md rounded-2xl border border-gray-200 mb-6">
+<h2 className="text-[40px] leading-[48px] font-semibold mb-4 text-gray-800">Icons</h2>
+
+  <div className="flex flex-col gap-4">
+    <Icon/>
+  </div>
+</section> 
       {/* Card Section */}
       {/* <section>
         <h2 className="text-2xl font-bold mb-4">Card</h2>
