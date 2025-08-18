@@ -26,6 +26,7 @@ import Progress from "./Component/Progress";
 import Tooltip from "./Component/Tooltip";
 import Alert from "./Component/Alert";
 import Icon from "./Component/Icon";
+import Action from "./Component/Action";
 
 export default function Demo() {
   
@@ -120,6 +121,13 @@ export default function Demo() {
 
   <div className="flex flex-col gap-4">
     <Icon/>
+  </div>
+</section> 
+<section className="p-6 bg-white shadow-md rounded-2xl border border-gray-200 mb-6">
+<h2 className="text-[40px] leading-[48px] font-semibold mb-4 text-gray-800">Action</h2>
+
+  <div className="flex flex-col gap-4">
+    <Action/>
   </div>
 </section> 
       {/* Card Section */}
