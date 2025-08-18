@@ -1,8 +1,9 @@
 import React from "react";
 import {
   Star,Home,ArrowLeft,ArrowRight,Menu,Search,Settings,Plus,Minus,Check,X,Edit,Trash,Bell,Calendar,Clock,Folder,File,Download,MessageCircle,Mail,Phone,Video,User,Users,Palette,Type,Layers,Grid} from "lucide-react";
-// Importing all components
-import Button from "./components/ui/ButtonsDemo";
+
+  // Importing all components
+import ButtonsDemo from "./components/ui/ButtonsDemo";
 
 // import ActionSheet from "./Component/ActionSheet";
 
@@ -32,36 +33,7 @@ export default function Demo() {
   
   return (
     <div className="p-8 space-y-12">
-      {/* ActionSheet Section */}
-      {/* <section>
-        <h2 className="text-2xl font-bold mb-4">ActionSheet</h2>
-        <ActionSheet />
-      </section> */}
-
-      {/* Btn Section */}
-      {/* <section>
-        <h2 className="text-2xl font-bold mb-4">Button</h2>
-        <Btn />
-      </section> */}
-
-      {/* ButtonGroup Section */}
-      {/* <section>
-        <h2 className="text-2xl font-bold mb-4">Button Group</h2>
-        <ButtonGroup />
-      </section> */}
-
-      {/* Buttons Section */}
-    <section className="p-6 bg-white shadow-md rounded-2xl border border-gray-200 mb-6">
-      <h2 className="text-[40px] leading-[48px] font-semibold mb-4 text-gray-800">Buttons</h2>
-
-
-      <div className="flex flex-col gap-4">
-        {/* Row with Filled + Outline + Icon */}
-        <Button/>
-      </div>
-    </section>
-
- {/* Color Section */}
+      <ButtonsDemo/>
      {/* Color Section */}
 {/* <section className="p-6 bg-white shadow-md rounded-2xl border border-gray-200 mb-6">
  <h2 className="text-[40px] leading-[48px] font-semibold mb-4 text-gray-800">Colors</h2>

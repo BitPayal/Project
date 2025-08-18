@@ -1,18 +1,22 @@
-// src/components/Card.jsx
 import React from "react";
 
-// helper for safely merging Tailwind classes
-const cn = (...classes) => classes.filter(Boolean).join(" ");
+export default function Card({ className = "", title, subtitle, children }) {
+  return (
+    <div
+      className={[
+        "p-6 bg-white shadow-md rounded-2xl border border-gray-200",
+        className,
+      ].join(" ")}
+    >
+      {title && (
+        <h3 className="text-xl font-semibold text-gray-800 mb-2">{title}</h3>
+      )}
 
-const Card = ({ children, className }) => (
-  <section
-    className={cn(
-      "w-full rounded-2xl bg-white border border-gray-200 shadow-sm p-8",
-      className
-    )}
-  >
-    {children}
-  </section>
-);
+      {subtitle && (
+        <p className="text-sm text-gray-500 mb-4">{subtitle}</p>
+      )}
 
-export default Card;
+      <div className="flex flex-col gap-4">{children}</div>
+    </div>
+  );
+}

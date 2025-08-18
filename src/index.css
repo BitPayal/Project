@@ -9,3 +9,28 @@ body {
                'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
   background-color: #f9fafb; /* light gray background */
 }
+@theme {
+  /* Primary Color – Vivid Blue */
+  --color-primary-50: oklch(98% 0.061 264.376);
+  --color-primary-100: oklch(96% 0.067 264.376);
+  --color-primary-200: oklch(92% 0.078 264.376);
+  --color-primary-300: oklch(86% 0.091 264.376);
+  --color-primary-400: oklch(76% 0.113 264.376);
+  --color-primary-500: oklch(66% 0.144 264.376);
+  --color-primary-600: oklch(55% 0.169 264.376);
+  --color-primary-700: oklch(45% 0.182 264.376);
+  --color-primary-800: oklch(35% 0.166 264.376);
+  --color-primary-900: oklch(25% 0.128 264.376);
+
+  /* Secondary Color – Vivid Magenta */
+  --color-secondary-50: oklch(98% 0.072 302.321);
+  --color-secondary-100: oklch(96% 0.081 302.321);
+  --color-secondary-200: oklch(92% 0.097 302.321);
+  --color-secondary-300: oklch(86% 0.118 302.321);
+  --color-secondary-400: oklch(76% 0.142 302.321);
+  --color-secondary-500: oklch(66% 0.176 302.321);
+  --color-secondary-600: oklch(55% 0.201 302.321);
+  --color-secondary-700: oklch(45% 0.212 302.321);
+  --color-secondary-800: oklch(35% 0.198 302.321);
+  --color-secondary-900: oklch(25% 0.158 302.321);
+}
