@@ -2,31 +2,31 @@ import React from "react";
 import {
   Star,Home,ArrowLeft,ArrowRight,Menu,Search,Settings,Plus,Minus,Check,X,Edit,Trash,Bell,Calendar,Clock,Folder,File,Download,MessageCircle,Mail,Phone,Video,User,Users,Palette,Type,Layers,Grid} from "lucide-react";
 // Importing all components
-import ActionSheet from "./Component/ActionSheet";
-import Btn from "./Component/Btn";
-import ButtonGroup from "./Component/ButtonGroup";
-import { GiantButton, OutlineButton, IconButton } from "./Component/Buttons";
-import Card from "./Component/Card";
-import ContextMenu from "./Component/ContextMenu";
-import Dropdown from "./Component/Dropdown";
-import List from "./Component/List";
-import PageControl from "./Component/PageControl";
-import Pagination from "./Component/Pagination";
-import Popup from "./Component/Popup";
-import Section from "./Component/Section";
-import Stepper from "./Component/Stepper";
-import Color from "./Component/Color"; 
-import Typo from "./Component/Typo"; 
-import Shadow from "./Component/Shadow";
-import Input from "./Component/Input";
-import Badge from "./Component/Badge";
-import Avatar from "./Component/Avatar";
-import Loader from "./Component/Loader";
-import Progress from "./Component/Progress";
-import Tooltip from "./Component/Tooltip";
-import Alert from "./Component/Alert";
-import Icon from "./Component/Icon";
-import Action from "./Component/Action";
+import Button from "./components/ui/ButtonsDemo";
+
+// import ActionSheet from "./Component/ActionSheet";
+
+// import Card from "./Component/Card";
+// import ContextMenu from "./Component/ContextMenu";
+// import Dropdown from "./Component/Dropdown";
+// import List from "./Component/List";
+// import PageControl from "./Component/PageControl";
+// import Pagination from "./Component/Pagination";
+// import Popup from "./Component/Popup";
+// import Section from "./Component/Section";
+// import Stepper from "./Component/Stepper";
+// import Color from "./Component/Color"; 
+// import Typo from "./Component/Typo"; 
+// import Shadow from "./Component/Shadow";
+// import Input from "./Component/Input";
+// import Badge from "./Component/Badge";
+// import Avatar from "./Component/Avatar";
+// import Loader from "./Component/Loader";
+// import Progress from "./Component/Progress";
+// import Tooltip from "./Component/Tooltip";
+// import Alert from "./Component/Alert";
+// import Icon from "./Component/Icon";
+// import Action from "./Component/Action";
 
 export default function Demo() {
   
@@ -57,52 +57,44 @@ export default function Demo() {
 
       <div className="flex flex-col gap-4">
         {/* Row with Filled + Outline + Icon */}
-        <div className="flex gap-4">
-          <GiantButton>Filled</GiantButton>
-          <OutlineButton>Outline</OutlineButton>
-          <IconButton />
-        </div>
-
-        {/* Disabled row */}
-        <div className="flex gap-4">
-          <GiantButton disabled>Disabled</GiantButton>
-          <OutlineButton disabled>Disabled</OutlineButton>
-          <IconButton disabled />
-        </div>
+        <Button/>
       </div>
     </section>
 
  {/* Color Section */}
      {/* Color Section */}
-<section className="p-6 bg-white shadow-md rounded-2xl border border-gray-200 mb-6">
+{/* <section className="p-6 bg-white shadow-md rounded-2xl border border-gray-200 mb-6">
  <h2 className="text-[40px] leading-[48px] font-semibold mb-4 text-gray-800">Colors</h2>
 
   <Color />
-</section>
+</section> */}
 
 {/* Typography Section */}
-<section className="p-6 bg-white shadow-md rounded-2xl border border-gray-200 mb-6">
+{/* <section className="p-6 bg-white shadow-md rounded-2xl border border-gray-200 mb-6">
 <h2 className="text-[40px] leading-[48px] font-semibold mb-4 text-gray-800">Typography</h2>
 
   <div className="flex flex-col gap-4">
     <Typo />
   </div>
-</section>
+</section> */}
 
-<section className="p-6 bg-white shadow-md rounded-2xl border border-gray-200 mb-6">
+{/* Shadow Section */}
+{/* <section className="p-6 bg-white shadow-md rounded-2xl border border-gray-200 mb-6">
 <h2 className="text-[40px] leading-[48px] font-semibold mb-4 text-gray-800">Shadow</h2>
 
   <div className="flex flex-col gap-4">
     <Shadow/>
   </div>
-</section> 
+</section>  */}
 
- <Input/>
+ {/* <Input/>
  <Avatar/>
  <Loader/>
 <Progress/>
-<Tooltip/>
-<section className="p-6 bg-white shadow-md rounded-2xl border border-gray-200 mb-6">
+<Tooltip/> */}
+
+{/* Alert Section */}
+{/* <section className="p-6 bg-white shadow-md rounded-2xl border border-gray-200 mb-6">
 <h2 className="text-[40px] leading-[48px] font-semibold mb-4 text-gray-800">Alert</h2>
 
   <div className="flex flex-col gap-4">
@@ -114,29 +106,36 @@ export default function Demo() {
       <Alert type="default" message="This is a default Alert." />
     </div>
   </div>
-</section> 
+</section>  */}
 
- <section className="p-6 bg-white shadow-md rounded-2xl border border-gray-200 mb-6">
+{/* Icons Section */}
+ {/* <section className="p-6 bg-white shadow-md rounded-2xl border border-gray-200 mb-6">
 <h2 className="text-[40px] leading-[48px] font-semibold mb-4 text-gray-800">Icons</h2>
 
   <div className="flex flex-col gap-4">
     <Icon/>
   </div>
-</section> 
-<section className="p-6 bg-white shadow-md rounded-2xl border border-gray-200 mb-6">
+</section>  */}
+
+{/* Action */}
+{/* <section className="p-6 bg-white shadow-md rounded-2xl border border-gray-200 mb-6">
 <h2 className="text-[40px] leading-[48px] font-semibold mb-4 text-gray-800">Action</h2>
 
   <div className="flex flex-col gap-4">
     <Action/>
   </div>
-</section> 
-<section className="p-6 bg-white shadow-md rounded-2xl border border-gray-200 mb-6">
+</section>  */}
+
+{/* DropDown Section */}
+{/* <section className="p-6 bg-white shadow-md rounded-2xl border border-gray-200 mb-6">
 <h2 className="text-[40px] leading-[48px] font-semibold mb-4 text-gray-800">DropDown</h2>
 
   <div className="flex flex-col gap-4">
     <Dropdown/>
   </div>
-</section> 
+</section>  */}
+
+
       {/* Card Section */}
       {/* <section>
         <h2 className="text-2xl font-bold mb-4">Card</h2>
