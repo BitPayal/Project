@@ -1,43 +1,55 @@
 // src/components/ActionSheet.jsx
 import React from "react";
+import { cn } from "@/lib/utils";
 
-const ActionSheet = ({ actions = [], onCancel, title }) => {
+function ActionSheet({
+  title,
+  description,
+  actions = [],
+  onCancel,
+  className,
+}) {
   return (
-    <div className="fixed inset-0 bg-black bg-opacity-40 flex items-end justify-center z-50">
-      <div className="w-full max-w-md bg-white rounded-t-2xl shadow-lg overflow-hidden">
-        
-        {/* Optional title */}
-        {title && (
-          <div className="px-4 py-3 border-b text-center text-gray-700 font-medium">
-            {title}
-          </div>
-        )}
-
-        {/* Actions */}
-        <div className="flex flex-col">
-          {actions.map((action, idx) => (
-            <button
-              key={idx}
-              onClick={action.onClick}
-              className="w-full px-4 py-3 text-blue-600 hover:bg-gray-100 transition text-center"
-            >
-              {action.label}
-            </button>
-          ))}
+    <div
+      className={cn(
+        "w-full max-w-sm bg-white rounded-xl border shadow-sm flex flex-col overflow-hidden",
+        className
+      )}
+    >
+      {/* Title + Description */}
+      {title && (
+        <div className="p-4 border-b text-center">
+          <h3 className="text-sm font-semibold">{title}</h3>
+          {description && (
+            <p className="text-xs text-gray-500 mt-1">{description}</p>
+          )}
         </div>
+      )}
 
-        {/* Cancel button */}
-        <div className="border-t">
+      {/* Actions */}
+      <div className="flex flex-col divide-y">
+        {actions.map((action, idx) => (
           <button
-            onClick={onCancel}
-            className="w-full px-4 py-3 text-red-500 font-medium hover:bg-gray-100 transition text-center"
+            key={idx}
+            onClick={action.onClick}
+            className="w-full px-4 py-3 text-sm font-medium text-indigo-600 hover:bg-indigo-50"
           >
-            Cancel
+            {action.label}
           </button>
-        </div>
+        ))}
+      </div>
+
+      {/* Cancel button */}
+      <div className="border-t">
+        <button
+          onClick={onCancel}
+          className="w-full px-4 py-3 text-sm font-medium text-white bg-indigo-500 rounded-b-xl hover:bg-indigo-600"
+        >
+          Cancel
+        </button>
       </div>
     </div>
   );
-};
+}
 
 export default ActionSheet;
