@@ -1,27 +1,38 @@
 import React from "react";
-import { Smile } from "lucide-react";
+import { Emoji } from "iconoir-react";
 import Avatar from "@/Component/Avatar";
 import Card from "@/Component/Card";
 
 export default function AvatarDemo() {
-  const avatarSrc = "https://i.pravatar.cc/150?img=47"; // sample avatar
-  const sizeList = ["xl", "lg", "md", "sm", "xs"];
-
-  const sections = [
-    { title: "Image Avatars", render: (s) => <Avatar size={s} src={avatarSrc} /> },
-    { title: "Letter Avatars", render: (s) => <Avatar size={s} text="A" variant="secondary" /> },
-    { title: "Icon Avatars", render: (s) => <Avatar size={s} icon={<Smile size={20} />} variant="success" /> },
-  ];
+  const avatarSrc = "https://i.pravatar.cc/150?img=47";
+  const sizes = ["xl", "lg", "md", "sm", "xs"];
 
   return (
-   <Card className="gap-6" title="Avatar">
+    <Card className="gap-6" title="Avatars">
+      {/* Image Avatars */}
+      <div className="flex gap-3 items-center">
+        {sizes.map((s) => (
+          <Avatar key={`img-${s}`} variant="image" size={s} src={avatarSrc} />
+        ))}
+      </div>
 
+      {/* Letter Avatars */}
+      <div className="flex gap-3 items-center">
+        {sizes.map((s) => (
+          <Avatar key={`letter-${s}`} variant="letter" size={s} text="A" color="secondary" />
+        ))}
+      </div>
 
-      <div className="border-2 border-dashed border-purple-300 rounded-xl p-4 space-y-6">
-        {sections.map(({ title, render }) => (
-          <div key={title} className="flex items-center gap-3">
-            {sizeList.map((s) => render(s))}
-          </div>
+      {/* Icon Avatars */}
+      <div className="flex gap-3 items-center">
+        {sizes.map((s) => (
+          <Avatar
+            key={`icon-${s}`}
+            variant="icon"
+            size={s}         // ✅ use dynamic size
+            icon={<Emoji />} // ✅ Iconoir Emoji
+            color="success"
+          />
         ))}
       </div>
     </Card>

@@ -9,7 +9,7 @@ export default function Card({ className = "", title, subtitle, children }) {
       ].join(" ")}
     >
       {title && (
-        <h3 className="text-xl font-semibold text-gray-800 mb-2">{title}</h3>
+        <h1 className="text-xl font-semibold text-gray-800 mb-2">{title}</h1>
       )}
 
       {subtitle && (

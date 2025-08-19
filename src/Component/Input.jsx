@@ -1,108 +1,98 @@
-// src/components/InputForm.jsx
 import React, { useState } from "react";
-import { Star, ChevronDown } from "lucide-react";
-import { GiantButton } from "./Buttons";
+import { WarningCircle } from "iconoir-react"; // replacing AlertCircle (lucide)
 
-const InputField = ({ label, name, type, value, onChange, placeholder }) => {
+function Input({
+  label = "",
+  name,
+  type = "text",
+  value,
+  onChange,
+  placeholder = "",
+  helperText = "",
+  error = "",
+  leftIcon = null,
+  rightIcon = null,
+  disabled = false,
+  fullWidth = true,
+  size = "md", // sm | md | lg
+  className = "",
+  ...props
+}) {
   const [isFocused, setIsFocused] = useState(false);
 
+  // Variants for sizes
+  const sizes = {
+    sm: "px-2 py-1 text-sm rounded-md",
+    md: "px-3 py-2 text-base rounded-lg",
+    lg: "px-4 py-3 text-lg rounded-xl",
+  };
+
+  // Base styles
+  const baseClasses = `
+    flex items-center gap-2 border
+    transition-all duration-200
+    bg-white focus-within:ring-2
+    ${fullWidth ? "w-full" : ""}
+    ${sizes[size]}
+    ${disabled ? "bg-gray-100 cursor-not-allowed" : ""}
+    ${
+      error
+        ? "border-red-500 focus-within:ring-red-300"
+        : isFocused
+        ? "border-blue-500 focus-within:ring-blue-200"
+        : "border-gray-300 hover:border-gray-500"
+    }
+  `;
+
   return (
-    <div className="mb-6">
-      <label className="block text-sm font-medium text-gray-800 mb-1">
-        {label}
-      </label>
+    <div className={`flex flex-col mb-5 ${className}`}>
+      {/* Label */}
+      {label && (
+        <label
+          htmlFor={name}
+          className="mb-1 text-sm font-medium text-gray-800"
+        >
+          {label}
+        </label>
+      )}
 
-      <div
-        className={`
-          flex items-center justify-between px-3 py-2 rounded-lg border
-          transition-all duration-200
-          ${isFocused ? "border-blue-500 ring-2 ring-blue-200" : "border-gray-300"}
-          hover:border-gray-500
-          bg-white
-        `}
-      >
-        {/* Left Icon */}
-        <Star className={`w-5 h-5 mr-2 ${isFocused ? "text-blue-500" : "text-gray-400"}`} />
+      {/* Input wrapper */}
+      <div className={baseClasses}>
+        {leftIcon && <span className="text-gray-400">{leftIcon}</span>}
 
-        {/* Input */}
         <input
-          type={type}
+          id={name}
           name={name}
+          type={type}
           value={value}
           onChange={onChange}
           onFocus={() => setIsFocused(true)}
           onBlur={() => setIsFocused(false)}
           placeholder={placeholder}
-          className="flex-1 outline-none bg-transparent text-gray-700 placeholder-gray-400"
+          disabled={disabled}
+          className="flex-1 bg-transparent outline-none text-gray-700 placeholder-gray-400"
+          {...props}
         />
 
-        {/* Right Icon */}
-        <ChevronDown className={`w-5 h-5 ml-2 ${isFocused ? "text-blue-500" : "text-gray-400"}`} />
+        {rightIcon && <span className="text-gray-400">{rightIcon}</span>}
       </div>
 
-      {/* Helper Text */}
-      <p className={`mt-1 text-sm ${isFocused ? "text-blue-500" : "text-gray-400"}`}>
-        Helper Text
-      </p>
+      {/* Helper or Error */}
+      {error ? (
+        <p className="mt-1 text-sm text-red-500 flex items-center gap-1">
+          <WarningCircle width={16} height={16} /> {error}
+        </p>
+      ) : helperText ? (
+        <p
+          className={`mt-1 text-sm ${
+            isFocused ? "text-blue-500" : "text-gray-400"
+          }`}
+        >
+          {helperText}
+        </p>
+      ) : null}
     </div>
   );
-};
-
-export default function InputForm() {
-  const [formData, setFormData] = useState({
-    name: "",
-    email: "",
-    password: "",
-  });
-
-  const handleChange = (e) => {
-    setFormData({ ...formData, [e.target.name]: e.target.value });
-  };
-
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    console.log("Form Data Submitted:", formData);
-  };
-
-  return (
-    <form
-      onSubmit={handleSubmit}
-      className="p-6 bg-white shadow-md rounded-2xl border border-gray-200 mb-6"
-    >
-      <h2 className="text-2xl font-bold text-center mb-6">Signup Form</h2>
-
-      <InputField
-        label="Name"
-        name="name"
-        type="text"
-        value={formData.name}
-        onChange={handleChange}
-        placeholder="Enter your name"
-      />
-
-      <InputField
-        label="Email"
-        name="email"
-        type="email"
-        value={formData.email}
-        onChange={handleChange}
-        placeholder="Enter your email"
-      />
-
-      <InputField
-        label="Password"
-        name="password"
-        type="password"
-        value={formData.password}
-        onChange={handleChange}
-        placeholder="Enter your password"
-      />
-
-     <div className="mt-6 flex justify-center">
-        <GiantButton type="submit" className="w-full">
-          Submit
-        </GiantButton>
-      </div>
-    </form>
-  );
 }
+
+export default Input;
